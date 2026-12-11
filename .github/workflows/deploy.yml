@@ -25,13 +25,12 @@ jobs:
           npm install
           npm run build
 
-      - name: Install lftp & Upload ke cPanel
+      - name: Upload ke cPanel via lftp
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
-          sudo apt-get update && sudo apt-get install -y lftp
           lftp -c "
           set ftp:ssl-allow no;
           set ftp:prefer-epsv no;
