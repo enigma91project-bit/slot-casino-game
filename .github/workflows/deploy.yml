@@ -1,4 +1,4 @@
-name: Build dan Deploy ke cPanel
+name: Build Hasil Siap Upload
 
 on:
   push:
@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-and-deploy:
+  build-artifact:
     runs-on: ubuntu-latest
 
     steps:
@@ -25,17 +25,8 @@ jobs:
           npm install
           npm run build
 
-      - name: Upload ke cPanel via lftp
-        env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-        run: |
-          lftp -c "
-          set ftp:ssl-allow no;
-          set ftp:prefer-epsv no;
-          set net:timeout 15;
-          set net:max-retries 2;
-          open -u $FTP_USERNAME,$FTP_PASSWORD $FTP_SERVER;
-          mirror -R --verbose ./dist/ ./
-          "
+      - name: Bungkus Hasil Build Menjadi ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: hasil-build-cpanel
+          path: dist/
